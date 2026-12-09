@@ -15,3 +15,5 @@ os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'chatbot_project.settings')
 
 application = get_wsgi_application()
 app = application
+import pymysql
+pymysql.install_as_MySQLdb()
