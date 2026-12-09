@@ -10,7 +10,14 @@ from django.views.decorators.http import require_POST
 
 from .models import Conversation, Message
 
-
+from django.db import connection
+try:
+    with connection.schema_editor() as schema_editor:
+        for model in [Conversation, Message]:
+            if model._meta.db_table not in connection.introspection.table_names():
+                schema_editor.create_model(model)
+except Exception:
+    pass
 def get_session_key(request):
     if not request.session.session_key:
         request.session.create()
